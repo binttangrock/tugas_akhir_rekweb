@@ -1,0 +1,117 @@
+/* src/style/AlatDetail.css */
+
+/* --- Variabel Warna --- */
+:root {
+    --color-bg-dark: #0f0f0f;
+    --color-neon-primary: #00ffc8; /* Hijau Neon untuk highlight */
+    --color-neon-secondary: #00eaff; /* Biru Neon untuk tombol */
+    --color-text-light: #f0f0f0;
+    --color-gray-dark: #1a1a1a;
+}
+
+/* --- Container Halaman --- */
+.detail-page-container {
+    padding: 1.5rem; /* p-6 */
+    color: var(--color-text-light);
+    max-width: 48rem; /* max-w-3xl */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Card Detail (Menggantikan Card Default) --- */
+.detail-card-content {
+    /* Menggunakan flex-col md:flex-row dari JSX */
+    display: flex;
+    flex-direction: column; 
+    gap: 1.5rem; /* gap-6 */
+}
+@media (min-width: 768px) {
+    .detail-card-content {
+        flex-direction: row;
+    }
+}
+
+/* --- Gambar --- */
+.item-photo {
+    width: 100%; /* w-full untuk mobile */
+    max-width: 16rem; /* w-64 */
+    height: 12rem; /* h-48 */
+    object-fit: cover;
+    border-radius: 0.5rem; /* rounded */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    /* Border Neon Tipis */
+    border: 1px solid rgba(0, 255, 200, 0.2); 
+    flex-shrink: 0;
+    margin: 0 auto; /* Center di mobile */
+}
+@media (min-width: 768px) {
+    .item-photo {
+        margin: 0;
+    }
+}
+
+/* --- Detail & Teks --- */
+.detail-name {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 800; /* font-extrabold */
+    color: var(--color-neon-primary);
+    margin-bottom: 0.25rem;
+    
+    /* Efek Text Shadow Neon */
+    text-shadow: 0 0 5px rgba(0, 255, 200, 0.4);
+}
+
+.detail-category {
+    font-size: 0.875rem; /* text-sm */
+    color: #a0aec0; /* gray-400 */
+    border-bottom: 1px solid #4a5568; /* gray-700 */
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.detail-description {
+    margin-top: 0.5rem;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+/* --- Box Stok dan Harga --- */
+.stock-price-box {
+    margin-top: 1.25rem; /* mt-5 */
+    padding: 0.75rem; /* p-3 */
+    background-color: var(--color-gray-dark);
+    border-radius: 0.25rem;
+    border: 1px solid rgba(0, 234, 255, 0.1);
+}
+
+.stock-value {
+    font-size: 1.125rem; /* text-xl */
+    font-weight: 600;
+}
+.stock-value-available {
+    color: var(--color-neon-primary);
+}
+.stock-value-empty {
+    color: #ef4444; /* red-500 */
+}
+
+/* --- Tombol Aksi --- */
+.action-buttons-group {
+    margin-top: 1.5rem; /* mt-6 */
+    display: flex;
+    gap: 0.75rem; /* gap-3 */
+}
+
+/* Style untuk Button "Kembali" */
+.btn-back {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #4a5568; /* gray-600 */
+    color: #ccc;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.btn-back:hover {
+    background-color: rgba(74, 85, 104, 0.2); /* faint gray hover */
+}

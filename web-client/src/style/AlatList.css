@@ -1,0 +1,210 @@
+/* src/style/AlatList.css */
+
+:root {
+    --color-bg-dark: #0f0f0f;
+    --color-neon-blue: #00eaff;
+    --color-neon-green: #00ffc8;
+    --color-text-light: #f0f0f0;
+    --color-gray-medium: #4a5568;
+    --color-gray-darker: #1a1a1a;
+    --color-red: #ef4444;
+    --color-yellow-neon: #ffeb3b; /* Warna baru untuk pinjam/kembali */
+    --color-orange-dark: #f59e0b;
+}
+
+.alat-page-container {
+    padding: 1.5rem;
+    color: var(--color-text-light);
+}
+
+.page-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.list-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-neon-blue);
+    text-shadow: 0 0 5px rgba(0, 234, 255, 0.4);
+}
+
+/* Style untuk judul section pinjaman */
+.loan-section-title {
+    margin-top: 3rem; /* Memberi jarak visual dari daftar alat */
+    margin-bottom: 1.5rem;
+    color: var(--color-neon-green);
+    border-bottom: 2px solid rgba(0, 255, 200, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.add-button {
+    background-color: var(--color-neon-blue);
+    color: var(--color-bg-dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+.add-button:hover {
+    background-color: var(--color-neon-blue); /* Menggunakan warna neon blue asli */
+    box-shadow: 0 0 8px rgba(0, 234, 255, 0.6);
+}
+
+.filter-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.search-input {
+    width: 33.333333%;
+}
+
+.list-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+}
+@media (min-width: 768px) {
+    .list-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.item-card {
+    border: 1px solid rgba(0, 255, 200, 0.1);
+    transition: transform 0.2s;
+}
+/* Style tambahan untuk card pinjaman (jika diperlukan) */
+.loan-card {
+    border: 1px solid rgba(255, 235, 59, 0.2);
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 255, 200, 0.1);
+}
+
+.item-photo {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(0, 234, 255, 0.2);
+}
+
+.item-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-neon-green);
+}
+
+.item-meta {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.stock-available {
+    color: var(--color-neon-green);
+    font-weight: 600;
+}
+.stock-borrowed {
+    color: var(--color-red);
+    font-weight: 600;
+}
+.status-borrowed {
+    /* Style untuk tulisan 'Dipinjam' di bawah daftar alat */
+    color: var(--color-orange-dark);
+    font-weight: 600;
+}
+
+.item-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    /* Membuat semua tombol di actions memiliki lebar yang sama jika memungkinkan */
+    button, a {
+        flex-grow: 1; 
+        text-align: center;
+    }
+}
+
+/* --- BUTTON PINJAM (BARU) --- */
+.borrow-button {
+    background-color: var(--color-yellow-neon);
+    color: var(--color-bg-dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    border: none;
+}
+.borrow-button:hover {
+    box-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+    opacity: 0.9;
+}
+
+/* --- BUTTON KEMBALIKAN (BARU) --- */
+.return-button {
+    background-color: var(--color-orange-dark);
+    color: var(--color-bg-dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    border: none;
+}
+.return-button:hover {
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    opacity: 0.9;
+}
+
+/* Style tombol lainnya yang sudah ada */
+.detail-button {
+    background-color: var(--color-neon-blue);
+    color: var(--color-bg-dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+}
+.edit-button {
+    /* Style dasar tombol edit */
+    /* Pastikan memiliki padding dan border-radius yang konsisten */
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-gray-medium);
+    color: var(--color-text-light);
+    border: none;
+}
+.edit-button:hover {
+    background-color: #6b7280;
+}
+
+
+.delete-button {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-red);
+    color: var(--color-red);
+    background-color: transparent;
+    transition: all 0.2s;
+}
+.delete-button:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.loading-message, .list-empty-message {
+    text-align: center;
+    color: #9ca3af; 
+    padding: 2rem;
+}
+.error-message {
+    padding: 1rem;
+    background-color: #450a0a;
+    color: var(--color-red);
+    border-radius: 0.25rem;
+    margin-top: 1rem;
+}

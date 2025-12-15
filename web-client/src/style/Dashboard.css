@@ -1,0 +1,121 @@
+/* --- Variabel Warna (Sama seperti di Login.css) --- */
+:root {
+    --color-bg-dark: #0f0f0f;
+    --color-neon-primary: #00eaff;
+    --color-neon-secondary: #00ffc8; /* Hijau Neon untuk nilai */
+    --color-text-light: #f0f0f0;
+    --color-status-available: #4ade80; /* Hijau */
+    --color-status-borrowed: #facc15; /* Kuning */
+    --color-error: #ef4444;
+}
+
+/* --- Container Utama --- */
+.dashboard-page-container {
+    padding: 1.5rem; /* p-6 */
+    color: var(--color-text-light);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dashboard-title {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700; /* font-bold */
+    color: var(--color-neon-primary);
+    margin-bottom: 1rem; /* mb-4 */
+    
+    /* Efek Text Shadow Neon */
+    text-shadow: 
+        0 0 5px rgba(0, 234, 255, 0.4),
+        0 0 10px rgba(0, 234, 255, 0.1);
+}
+
+/* --- Ringkasan Grid --- */
+.dashboard-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem; /* gap-4 */
+    margin-bottom: 1.5rem; /* mb-6 */
+}
+/* Untuk layar medium ke atas (md:grid-cols-4) */
+@media (min-width: 768px) {
+    .dashboard-summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* --- Kartu Ringkasan (Component Card) --- */
+.summary-card {
+    /* Asumsi Card memiliki styling dasar di komponennya */
+    /* Menambah efek border/shadow neon pada kartu ringkasan */
+    border: 1px solid rgba(0, 234, 255, 0.1); 
+    transition: transform 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 15px rgba(0, 234, 255, 0.15);
+}
+
+.summary-value {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700; /* font-bold */
+    margin-top: 0.25rem;
+}
+
+.value-primary {
+    color: var(--color-neon-secondary); /* Hijau Neon */
+}
+.value-available {
+    color: var(--color-status-available);
+}
+.value-borrowed {
+    color: var(--color-status-borrowed);
+}
+
+/* --- Daftar Pinjaman Terbaru --- */
+.list-title {
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 600; /* font-semibold */
+    color: var(--color-neon-primary);
+    margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.list-item {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.1);
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-status {
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500;
+}
+
+/* Status Colors */
+.status-borrowed {
+    color: var(--color-status-borrowed);
+}
+.status-returned {
+    color: var(--color-status-available);
+}
+
+/* --- Loading & Error Message --- */
+.loading-message {
+    text-align: center;
+    color: #9ca3af; /* gray-400 */
+    padding: 2rem;
+}
+
+.error-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #450a0a; /* dark red */
+    color: var(--color-error);
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--color-error);
+}

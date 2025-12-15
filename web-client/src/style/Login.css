@@ -1,0 +1,114 @@
+/* src/style/Login.css */
+
+/* --- Variabel Warna --- */
+:root {
+    --color-bg-dark: #0f0f0f;
+    --color-neon-primary: #00eaff;
+    --color-neon-secondary: #00ffff;
+    --color-text-light: #f0f0f0;
+    --color-text-dark: #0b0b0b;
+}
+
+/* --- Container dan Layout --- */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-text-dark); /* Background hitam pekat */
+    padding: 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    border-radius: 12px;
+    background-color: var(--color-bg-dark); /* Card sangat gelap */
+    border: 1px solid rgba(0, 234, 255, 0.2); /* Border neon tipis */
+    
+    /* Efek Neon Shadow/Glow */
+    box-shadow: 
+        0 0 15px rgba(0, 234, 255, 0.3), 
+        0 0 30px rgba(0, 234, 255, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.login-card:hover {
+    box-shadow: 
+        0 0 25px rgba(0, 234, 255, 0.5), 
+        0 0 50px rgba(0, 234, 255, 0.2);
+}
+
+/* --- Header --- */
+.login-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-neon-primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    
+    /* Efek Text Shadow Neon */
+    text-shadow: 
+        0 0 5px rgba(0, 234, 255, 0.6),
+        0 0 10px rgba(0, 234, 255, 0.4),
+        0 0 15px rgba(0, 234, 255, 0.2);
+}
+
+/* --- Form Element Styling --- */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* Gap 5 di Tailwind */
+}
+
+/* Styling Input (Ini harus diterapkan di komponen Input.jsx) */
+.login-input {
+    background-color: #1a1a1a;
+    color: var(--color-text-light);
+    padding: 0.75rem;
+    border: none;
+    border-bottom: 2px solid rgba(0, 234, 255, 0.3); /* Border bawah neon */
+    border-radius: 4px 4px 0 0;
+    transition: border-bottom 0.3s ease-in-out;
+}
+
+.login-input:focus {
+    border-bottom: 2px solid var(--color-neon-secondary);
+    outline: none;
+    box-shadow: 0 1px 0 0 var(--color-neon-secondary);
+}
+
+/* --- Tombol Neon --- */
+.login-button {
+    background-color: var(--color-neon-primary);
+    color: var(--color-text-dark);
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1rem;
+    
+    /* Efek Glow pada Tombol */
+    box-shadow: 
+        0 0 5px var(--color-neon-primary),
+        0 0 15px var(--color-neon-primary),
+        0 0 30px var(--color-neon-primary);
+    transition: all 0.3s ease-in-out;
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: var(--color-neon-secondary);
+    box-shadow: 
+        0 0 8px var(--color-neon-secondary),
+        0 0 25px var(--color-neon-secondary),
+        0 0 50px var(--color-neon-secondary);
+    transform: translateY(-2px);
+}
+
+.login-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}

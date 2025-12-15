@@ -1,0 +1,75 @@
+/* src/style/Navbar.css */
+
+/* --- Variabel Warna --- */
+:root {
+    --color-bg-dark: #0f0f0f;
+    --color-neon-primary: #00ffc8;
+    --color-neon-secondary: #00eaff;
+    --color-text-light: #f0f0f0;
+    --color-text-red: #f87171; /* red-400 */
+    --color-text-red-hover: #fca5a5; /* red-300 */
+}
+
+/* --- Navigasi Utama --- */
+.app-navbar {
+    background-color: var(--color-bg-dark);
+    border-bottom: 1px solid rgba(0, 255, 200, 0.2); /* Border neon tipis */
+    padding: 1rem 1.5rem; /* py-4 px-6 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Logo/Title --- */
+.navbar-title {
+    color: var(--color-neon-primary);
+    font-weight: 700; /* font-bold */
+    font-size: 1.25rem; /* text-xl */
+    letter-spacing: 0.05em; /* tracking-wider */
+    /* Efek Glow Ringan pada Title */
+    text-shadow: 0 0 5px rgba(0, 255, 200, 0.5);
+}
+
+/* --- Grup Link & Tombol --- */
+.navbar-links {
+    display: flex;
+    gap: 1.5rem; /* gap-6 */
+    color: var(--color-text-light);
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+/* Efek Hover Neon pada Link */
+.nav-link:hover {
+    color: var(--color-neon-secondary); /* Biru Neon */
+    text-shadow: 0 0 4px rgba(0, 234, 255, 0.7);
+}
+
+/* --- Tombol Logout --- */
+.btn-logout {
+    font-size: 0.875rem; /* text-sm */
+    color: var(--color-text-red);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s, opacity 0.2s;
+    padding: 0;
+}
+
+.btn-logout:hover {
+    color: var(--color-text-red-hover);
+    text-decoration: underline;
+}
+
+/* Styling untuk state disabled/loading */
+.btn-logout:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
